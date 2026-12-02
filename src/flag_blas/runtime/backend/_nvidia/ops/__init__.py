@@ -12,10 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from flag_blas.runtime.backend._nvidia.hopper.ops.bfgemm import bfgemm
-from flag_blas.runtime.backend._nvidia.hopper.ops.hgemm import hgemm
-from flag_blas.runtime.backend._nvidia.hopper.ops.sgemm import sgemm
+from flag_blas.runtime import backend
 
 from .tpmv import ctpmv
 
-__all__ = ["sgemm", "hgemm", "bfgemm", "ctpmv"]
+__all__ = ["ctpmv"]
+
+# Hopper GEMM operators import hopper/ops/dgemm.py (@libtuner("dgemm_hopper")),
+# whose tune_configs.yaml is only loaded when BackendArchEvent().arch == "hopper".
+if backend.BackendArchEvent().arch == "hopper":
+    from flag_blas.runtime.backend._nvidia.hopper.ops.bfgemm import bfgemm  # noqa: F401
+    from flag_blas.runtime.backend._nvidia.hopper.ops.hgemm import hgemm  # noqa: F401
+    from flag_blas.runtime.backend._nvidia.hopper.ops.sgemm import sgemm  # noqa: F401
+
+    __all__.extend(["sgemm", "hgemm", "bfgemm"])
