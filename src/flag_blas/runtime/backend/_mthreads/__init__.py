@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from backend_utils import VendorInfoBase
+from ..backend_utils import VendorInfoBase
 
 vendor_info = VendorInfoBase(
     vendor_name="mthreads",

@@ -1,4 +1,4 @@
-from backend_utils import VendorInfoBase
+from ..backend_utils import VendorInfoBase
 
 vendor_info = VendorInfoBase(
     vendor_name="hygon",

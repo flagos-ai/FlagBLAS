@@ -153,7 +153,7 @@ def import_vendor_extra_lib(vendor_name=None):
         return
     global ops_module, fused_module
     try:
-        ops_module = importlib.import_module(f"_{vendor_name}.ops")
+        ops_module = importlib.import_module(f"._{vendor_name}.ops", __package__)
     except ModuleNotFoundError:
         print(
             f"[Note] No specialized common operators were found in"
@@ -163,7 +163,7 @@ def import_vendor_extra_lib(vendor_name=None):
         raise RuntimeError(f"Import vendor extra lib failed: {e}")
 
     try:
-        fused_module = importlib.import_module(f"_{vendor_name}.fused")
+        fused_module = importlib.import_module(f"._{vendor_name}.fused", __package__)
     except ModuleNotFoundError:
         print(
             f"[Note] No specialized fused operators were found in"
@@ -237,10 +237,7 @@ fn = torch.{device_name}
 
 def get_vendor_module(vendor_name, query=False):
     def get_module(vendor_name):
-        current_file_path = os.path.abspath(__file__)
-        current_dir_path = os.path.dirname(current_file_path)
-        sys.path.append(current_dir_path)
-        return importlib.import_module(vendor_name)
+        return importlib.import_module(f".{vendor_name}", __package__)
 
     if (
         query
@@ -299,11 +296,11 @@ def get_heuristic_config(vendor_name=None):
     global heuristic_config_module
     try:
         heuristic_config_module = importlib.import_module(
-            f"_{vendor_name}.heuristics_config_utils"
+            f"._{vendor_name}.heuristics_config_utils", __package__
         )
     except:  # noqa E722
         heuristic_config_module = importlib.import_module(
-            "_nvidia.heuristics_config_utils"
+            "._nvidia.heuristics_config_utils", __package__
         )
     if hasattr(heuristic_config_module, "HEURISTICS_CONFIGS"):
         return heuristic_config_module.HEURISTICS_CONFIGS

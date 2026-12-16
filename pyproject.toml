@@ -46,8 +46,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Platform-specific dependencies (following FlagGems pattern).
-# Each group pins the torch wheel matching the platform's runtime.
+# optest selects nvidia on CUDA 13. FlagBLAS CI selects nvidia-cuda128.
+nvidia = [
+    "cupy-cuda13x",
+]
+
 nvidia-cuda128 = [
     "torch>=2.6.0",
     "cupy-cuda12x",
@@ -62,11 +65,8 @@ hygon = [
 	"numpy==1.26.4",
 ]
 
+# Use the CoreX image's PyTorch build. L1/L2 tests import CuPy at collection.
 iluvatar = [
-    "torch==2.7.1+corex.4.4.0",
-    "torchaudio==2.7.1+corex.4.4.0",
-    "torchvision==0.22.1+corex.4.4.0",
-    "numpy<2",
     "cupy-cuda12x",
 ]
 
@@ -89,10 +89,7 @@ mthreads-musa520 = [
     "mkl==2024.0.0",
 ]
 
-# NOTE: cupy is intentionally NOT in test - it is only needed as the cuBLAS
-# reference for NVIDIA benchmarks and would otherwise be pulled in on every
-# vendor (cupy-cuda12x is CUDA-specific). Install it manually on NVIDIA
-# machines when running benchmarks: `pip install cupy-cuda12x`.
+# Keep CuPy in vendor extras so each platform selects a compatible build.
 test = [
     "pytest>=7.1.0",
     "numpy>=1.26",
