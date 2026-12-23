@@ -1,8 +1,8 @@
-# FlagBLAS 算子测试结果
+# FlagBLAS Operator Benchmark Results
 
-> 更新时间：2026-12-24 00:01（UTC+8）
+> Last updated 2026-12-24 00:01 (UTC+8)
 
-| 算子 | 算子标准命名 | BW1000 | MTT S5000 | BI-V150 | PPU-ZW810E | Ascend910B | H800 | C550 | P800 | S60 | H100 | H20 | W7900D | BW1100 | L600 |
+| Operator | Standard Operator Name | BW1000 | MTT S5000 | BI-V150 | PPU-ZW810E | Ascend910B | H800 | C550 | P800 | S60 | H100 | H20 | W7900D | BW1100 | L600 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | bfgemv | - | 14.30 | 26.62 | 13.34 | 1.23 | 1.57 | 1.10 | / | / | / | / | / | / | / | / |
 | caxpy | - | 1.30 | 1.11 | 1.13 | 1.74 | 2.46 | 1.02 | / | / | / | / | / | / | / | / |
