@@ -31,7 +31,7 @@ FlagBLAS 是一个使用 OpenAI 推出的[Triton 编程语言](https://github.co
 
 ## 算子性能测试结果
 
-各硬件平台的算子性能数据见仓库根目录的[算子性能测试结果（英文）](./FlagBLAS.md)。
+各硬件平台的算子性能数据见仓库根目录的[算子性能测试结果（英文）](./FlagBLAS-performance.md)。
 
 ## 快速安装
 
