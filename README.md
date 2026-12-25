@@ -13,6 +13,10 @@ FlagBLAS is a high-performance general-purpose operator library implemented usin
 - Triton kernel call optimization
 - Flexible multi-backend support mechanism
 
+## Benchmark Results
+
+See [`FlagBLAS-performance.md`](./FlagBLAS-performance.md) in the repository root for operator benchmark results.
+
 ## Quick Installation
 
 ### Install Dependencies
