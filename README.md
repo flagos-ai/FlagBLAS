@@ -15,7 +15,7 @@ FlagBLAS is a high-performance general-purpose operator library implemented usin
 
 ## Benchmark Results
 
-See the [operator benchmark results](./FlagBLAS-performance.md) in the repository root.
+See [`FlagBLAS-performance.md`](./FlagBLAS-performance.md) in the repository root for operator benchmark results.
 
 ## Quick Installation
 
