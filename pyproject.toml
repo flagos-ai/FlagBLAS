@@ -61,7 +61,7 @@ thead = [
 # Hygon DCU (ROCm/HIP): pinned DTK-patched torch from the flagos-pypi-hygon index.
 hygon = [
     #"torch==2.4.1+das.opt2.dtk2604",
-	"numpy==1.26.4",
+	"numpy==2.2.6",
 ]
 
 # Use the CoreX image's PyTorch build. L1/L2 tests import CuPy at collection.
